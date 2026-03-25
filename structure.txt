@@ -1,0 +1,100 @@
+﻿1. Модуль Graph — структура данных графа
+
+Файл: Graph.cs
+Назначение: хранение графа и базовые операции
+
+Вершины
+Создать граф	Graph(int vertexCount, bool directed, bool allowMultiEdges)
+Добавить вершину	AddVertex()
+Удалить вершину	RemoveVertex(int v)
+Получить количество вершин	VertexCount
+
+Рёбра
+Добавить ребро	AddEdge(int u, int v, double weight, int capacity, int multiplicity)
+Удалить ребро	RemoveEdge(int u, int v, int multiplicity)
+Проверить наличие ребра	HasEdge(int u, int v)
+Степень вершины	Degree(int v)
+Входящая степень	InDegree(int v)
+Исходящая степень	OutDegree(int v)
+
+Представления графа
+Список смежности	Neighbors(int v)
+Матрица смежности	ToAdjacencyMatrixCounts()
+Матрица инцидентности	ToIncidenceMatrix()
+Список рёбер	GetEdgeList(bool expand, bool unique)
+Обратить рёбра	ReverseEdges()
+Клонировать граф	Clone()
+
+2. Модуль GraphAlgorithms — алгоритмы
+Файл: GraphAlgorithms.cs
+Назначение: все алгоритмы и проверки свойств
+
+🔁 Обходы и достижимость
+Обход в ширину	BFSTraversal(Graph g, int start)
+Обход в глубину	DFSTraversal(Graph g, int start)
+Найти путь	FindPath(Graph g, int start, int end)
+Связность графа	IsConnected(Graph g)
+Связность без изолированных	IsConnectedIgnoringIsolated(Graph g)
+
+🔄 Циклы и структура
+Ацикличен ли (орг.)	IsAcyclic(Graph g)
+Эйлеров граф	IsEulerian(Graph g)
+Полуэйлеров	IsSemiEulerian(Graph g)
+Эйлеров путь (Флёри)	FindEulerianTrailFleury(Graph g, int start)
+Гамильтонов граф	IsHamiltonian(Graph g)
+
+📐 Метрики графа
+Эксцентриситет	Eccentricity(Graph g, int v)
+Радиус графа	Radius(Graph g)
+Диаметр графа	Diameter(Graph g)
+
+🧮 Алгебра графов
+Объединение графов	Union(g1, g2)	GraphAlgebra.cs
+Пересечение графов	Intersection(g1, g2)	GraphAlgebra.cs
+Композиция графов	Composition(g1, g2)	GraphAlgebra.cs
+Дополнение графа	Complement(g)	GraphAlgebra.cs
+
+🧩 Сравнение графов
+Русское название	Метод	Файл
+Изоморфизм графов	IsIsomorphic(g1, g2)	GraphIsomorphism.cs
+Проверка подграфа	IsSubgraph(big, small)	GraphSubgraph.cs
+🛣 Оптимизационные алгоритмы
+Русское название	Метод
+Кратчайший путь	Dijkstra(Graph g, int start, int end)
+Минимальное остовное дерево	KruskalMst(Graph g)
+Максимальный поток	MaxFlowEdmondsKarp(Graph g, s, t)
+📊 3. Модуль GraphAnalysis — анализ и сводка
+
+Файл: GraphInfo.cs
+
+Русское название	Метод
+Сводная информация	GraphAnalysis.GetInfo(Graph g)
+Что возвращает GraphInfo
+
+количество вершин
+
+количество рёбер
+
+связность
+
+степени
+
+эйлеровость
+
+ацикличность
+
+радиус и диаметр
+
+💾 4. Модуль GraphIO — ввод / вывод
+
+Файл: GraphIO.cs
+
+Русское название	Метод
+Сохранить граф	SaveToFile(Graph g, string file)
+Загрузить граф	LoadFromFile(string file, bool directed)
+🎨 5. Модуль GraphVisualization — визуализация
+
+Файл: GraphVisualization.cs
+
+Русское название	Метод
+Показать граф	Visualize(Graph g, string title)
